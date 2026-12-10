@@ -1,7 +1,12 @@
 # Lamsa Store
 
-Repository bootstrap for the Lamsa men's fabrics online store. Application source will be added on a dedicated development branch after project files and secrets are reviewed.
+مشروع متجر لمسة للأقمشة الرجالية — فرع التطوير.
 
-## Safety
-- Never commit `.env` files, API keys, service-role keys, or customer data.
-- Production database migrations require a backup and explicit approval.
+## تقارير المشروع
+- [تقرير جاهزية البناء](BUILD-READINESS-REPORT-AR.md)
+- [مراجعة المستودع وحزمة المصدر](REPOSITORY-AUDIT-AR.md)
+
+## السلامة
+- لا ترفع ملفات .env أو مفاتيح API أو مفاتيح service-role أو بيانات العملاء.
+- لا تطبق migrations على قاعدة الإنتاج قبل مراجعة ترتيبها والتحقق من النسخة الاحتياطية.
+- نجاح الاختبارات المحلية لا يعني أن الخدمات الحية أو النشر تم اختبارها.
