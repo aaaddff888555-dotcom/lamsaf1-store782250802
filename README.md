@@ -5,6 +5,7 @@
 ## تقارير المشروع
 - [تقرير جاهزية البناء](BUILD-READINESS-REPORT-AR.md)
 - [مراجعة المستودع وحزمة المصدر](REPOSITORY-AUDIT-AR.md)
+- [تعديلات نسخة العمل المحلية والتحقق](LOCAL-CODE-CHANGES-AR.md)
 
 ## السلامة
 - لا ترفع ملفات .env أو مفاتيح API أو مفاتيح service-role أو بيانات العملاء.
