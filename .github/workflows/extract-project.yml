@@ -5,6 +5,7 @@ on:
       - feature/lamsa-store-build
     paths:
       - .github/workflows/extract-project.yml
+      - SOURCE-EXTRACTION-STATUS.md
 permissions:
   contents: write
 jobs:
