@@ -18,6 +18,7 @@ Required Netlify environment variables:
 The connected production project already has its schema installed. Its migration history currently records:
 - `20261211002202_lamsa_store_schema_20261211_v7`
 - `20261211002218_lamsa_public_reviews_security_invoker`
+- `20261211002949_lamsa_fk_supporting_indexes_20261211`
 
 Do not replay the historical migration files in this folder against that production database. Before using Supabase CLI `db push` or adding migrations to the production project, reconcile the local migration history with the two installed production baseline migrations.
 
@@ -27,7 +28,8 @@ Do not replay the historical migration files in this folder against that product
 
 ## Security
 
-- All 50 public tables have Row Level Security enabled.
+- All 50 public tables have Row Level Security enabled. Direct `anon`/`authenticated` table grants are intentionally absent; 49 tables have no client RLS policies because the application accesses them only through authenticated Netlify Functions using the server-only service-role key. The public review summary is the sole client-readable view; it uses `security_invoker=true`, and the underlying `product_reviews` policy exposes approved ratings only with column-level grants.
 - Customer email columns are not part of the current customer schema.
 - The service-role key is server-only and must never be exposed to the storefront.
 - Public storefront operations must continue to go through the validated Netlify Functions and their server-side input checks.
+- The 17 previously unindexed foreign-key columns now have supporting indexes. Re-run Supabase advisors after meaningful production traffic; do not drop indexes solely because they are currently unused on an empty store.
