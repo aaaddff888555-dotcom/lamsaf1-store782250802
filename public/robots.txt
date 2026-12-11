@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /owner.html
+Disallow: /.netlify/
+

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#11100e">
+  <title>متابعة الطلب - متجر لمسة</title><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/tracking.css">
+  <script src="/assets/tracking.js" type="module" defer></script>
+</head>
+<body><header class="site-header"><div class="container header-row"><a class="brand" href="/"><img class="brand-logo-original" src="/assets/branding/lamsa-logo-optimized.webp" alt="شعار متجر لمسة"><span><strong>متجر لمسة</strong><small>متابعة الطلب</small></span></a><a class="button button-outline" href="/">المتجر</a></div></header>
+<main class="container tracking-main"><div class="tracking-heading"><span class="eyebrow">LAMSA ORDER STATUS</span><h1>متابعة طلبك</h1><p class="muted">هذه الصفحة خاصة بصاحب رابط المتابعة. لا تشارك الرابط مع الآخرين.</p></div><div id="trackingStatus" class="tracking-panel" role="status" aria-live="polite">جارٍ التحقق من رابط المتابعة…</div><section id="trackingDetails" class="tracking-panel hidden"></section>
+<section id="customerChat" class="tracking-panel hidden">
+  <h2>مراسلة خدمة العملاء</h2>
+  <p class="muted">هذه المحادثة مرتبطة برابط متابعة طلبك الخاص.</p>
+  <div id="chatMessages" aria-live="polite"></div>
+  <form id="chatForm"><label>رسالتك<textarea id="chatMessage" class="field" rows="3" maxlength="3000" required></textarea></label><button class="button button-primary" type="submit">إرسال الرسالة</button><p id="chatStatus" class="muted" role="status"></p></form>
+  <div class="tracking-consents"><label><input type="checkbox" id="orderPushConsent"> أوافق على استلام إشعارات تحديثات هذا الطلب على هذا الجهاز.</label><label><input type="checkbox" id="marketingPushConsent"> أوافق بشكل مستقل على إشعارات العروض والمنتجات الجديدة (اختياري).</label></div><button class="button button-outline" id="enablePush" type="button">تفعيل الإشعارات</button><h3>إشعارات طلبك</h3><div id="orderNotifications" aria-live="polite"></div>
+</section></main>
+</body></html>

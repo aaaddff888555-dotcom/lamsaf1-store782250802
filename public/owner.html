@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11100e">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>إدارة متجر لمسة</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+  <script src="/assets/admin.js" type="module" defer></script>
+</head>
+<body class="admin-page">
+  <header class="admin-header"><div class="container admin-header-row"><a class="brand" href="/"><img class="brand-logo-original" src="/assets/branding/lamsa-logo-optimized.webp" alt="شعار متجر لمسة"><span><strong>إدارة متجر لمسة</strong><small>مساحة المالك</small></span></a><div class="admin-user"><span id="ownerEmail"></span><button id="logoutButton" class="button button-outline hidden" type="button">تسجيل الخروج</button></div></div></header>
+  <main class="container admin-main">
+    <section id="loginPanel" class="login-panel">
+      <span class="eyebrow">LAMSA · SECURE ADMIN</span><h1>مرحباً بك في لوحة الإدارة</h1><p>مساحة آمنة لإدارة الطلبات والمنتجات والمخزون والحسابات والتقارير.</p>
+      <form id="loginForm" class="admin-form">
+        
+        <label>كلمة مرور لوحة الإدارة<div class="password-field"><input class="field" id="loginPassword" type="password" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="current-password" minlength="8" maxlength="128" aria-describedby="loginPasswordHint" required><button class="password-toggle" id="togglePassword" type="button" aria-label="إظهار كلمة المرور" aria-pressed="false">إظهار</button></div><small id="loginPasswordHint" class="muted">أدخل كلمة المرور المعتمدة، مع مراعاة الأحرف الكبيرة والصغيرة.</small></label>
+        <button class="button button-primary button-wide" id="loginButton" type="submit">تسجيل الدخول</button><p id="loginMessage" class="form-message" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="adminPanel" class="hidden">
+      <div class="admin-title-row"><div><span class="eyebrow">LAMSA CONTROL PANEL</span><h1>لوحة الإدارة</h1><p class="muted">تُحفظ تغييرات المنتجات والأسعار والصور مباشرة في قاعدة البيانات.</p><p id="publishStoreStatus" class="muted" role="status" aria-live="polite">بيانات المتجر تُحدّث مباشرة بعد الحفظ.</p><div id="publishStoreHistory" class="publish-history" aria-live="polite"><span class="muted">لا يوجد سجل تحديث محمّل.</span></div></div><div class="admin-actions"><button id="publishStoreButton" class="button button-primary" type="button">تحديث الموقع</button><button id="refreshButton" class="button button-outline" type="button">تحديث البيانات</button></div></div>
+      <div id="statsGrid" class="stats-grid"></div><div class="report-grid"><div class="report-panel"><h3>الأقمشة الأكثر مشاهدة</h3><div id="analyticsTopProducts" class="low-stock-list"></div></div><div class="report-panel"><h3>الأكثر إضافة إلى السلة</h3><div id="analyticsTopCartProducts" class="low-stock-list"></div></div><div class="report-panel"><h3>الأكثر مبيعاً (طلبات مسلّمة)</h3><div id="analyticsTopSelling" class="low-stock-list"></div></div><div class="report-panel"><h3>عبارات البحث المتكررة (بموافقة التحليلات)</h3><div id="analyticsTopSearchTerms" class="low-stock-list"></div></div><div class="report-panel"><h3>السلات المتروكة مؤخراً</h3><div id="analyticsAbandonedCarts" class="low-stock-list"></div></div></div>
+      <nav class="admin-tabs" aria-label="أقسام لوحة الإدارة"><button class="active" data-tab="ordersTab" data-permission="orders.view">الطلبات</button><button data-tab="driversTab" data-permission="orders.manage">قائمة المناديب</button><button data-tab="invoicesTab" data-permission="finance.view">الفواتير</button><button data-tab="manualInvoiceTab" data-permission="invoices.create">إنشاء فاتورة</button><button data-tab="customersTab" data-permission="customers.view">ملفات العملاء</button><button data-tab="productsTab" data-permission="products.view">المنتجات والمخزون</button><button data-tab="categoriesTab" data-permission="products.manage">الأقسام</button><button data-tab="reportsTab" data-permission="finance.view">التقارير والأرباح</button><button data-tab="receiptsTab" data-permission="receipts.manage">سندات القبض</button><button data-tab="couponsTab" data-permission="discounts.manage">كوبونات الخصم</button><button data-tab="promotionsTab" data-permission="discounts.manage">العروض والخصومات</button><button data-tab="managementTab" data-permission="owner">سجل عمليات الإدارة</button><button data-tab="experienceTab" data-permission="owner">إعداد الصفحة الرئيسية</button><button data-tab="servicesTab" data-permission="owner">الخدمات والاستهلاك</button></nav>
+
+      <section id="driversTab" class="admin-section hidden">
+        <div class="section-heading"><div><span class="eyebrow">DELIVERY TEAM</span><h2>قائمة المناديب</h2><p class="muted">إضافة وتحديث بيانات مناديب التوصيل. سيُطلب اختيار مندوب نشط عند تحويل الطلب إلى قيد التوصيل.</p></div><button id="addDriverFromList" class="button button-primary" type="button">إضافة مندوب</button></div>
+        <div id="deliveryDriversList" class="orders-list"><div class="empty-state">جارٍ تحميل المناديب…</div></div>
+      </section>
+
+      <section id="invoicesTab" class="admin-section hidden">
+        <div class="section-heading"><div><span class="eyebrow">SALES INVOICES</span><h2>قائمة الفواتير</h2><p class="muted">فاتورة تلقائية مرتبطة بكل طلب محفوظ.</p></div></div>
+        <div id="salesInvoicesList" class="orders-list"><div class="empty-state">جارٍ تحميل الفواتير…</div></div>
+      </section>
+
+      <section id="manualInvoiceTab" class="admin-section hidden">
+        <div class="section-heading"><div><span class="eyebrow">MANUAL SALES INVOICE</span><h2>إنشاء فاتورة مبيعات</h2><p class="muted">تُسحب أسماء المنتجات وأسعارها من قائمة المنتجات الحالية، ويُحسب التوصيل تلقائيًا حسب المحافظة.</p></div></div>
+        <form id="manualInvoiceForm" class="editor-panel">
+          <div class="invoice-form-top"><h3>بيانات العميل</h3><span>تاريخ الفاتورة: <strong id="manualInvoiceDate"></strong></span></div>
+          <div class="admin-form-grid">
+            <label>اسم العميل<input class="field" id="invoiceCustomerName" maxlength="120" required></label>
+            <label>رقم الهاتف<input class="field" id="invoiceCustomerPhone" type="tel" maxlength="32" required></label>
+            <label>المحافظة<select class="field" id="invoiceGovernorate" required><option value="">اختر المحافظة</option><option>أمانة العاصمة</option><option>محافظة صنعاء</option><option>ذمار</option><option>عدن</option><option>إب</option><option>الحديدة</option><option>مأرب</option><option>حضرموت</option><option>أخرى</option></select></label>
+            <label>المديرية<input class="field" id="invoiceDistrict" maxlength="100" required placeholder="اسم المديرية"></label>
+          </div>
+          <label class="admin-label-block">العنوان التفصيلي<textarea class="field" id="invoiceAddress" rows="2" maxlength="500" required></textarea></label>
+          <div class="invoice-products-heading"><h3>المنتجات</h3><button class="button button-outline" id="addInvoiceItem" type="button">إضافة منتج</button></div>
+          <div id="invoiceItemsContainer" class="invoice-items-container"></div>
+          <div class="admin-form-grid invoice-discount-row">
+            <label>كود الخصم (اختياري)<input class="field" id="manualInvoiceCoupon" maxlength="40" list="activeCouponCodes" placeholder="اختر أو اكتب كود الخصم"><datalist id="activeCouponCodes"></datalist><small>لن يُقبل إلا الخصم النشط والمعتمد في أدوات الخصومات.</small></label>
+            <div class="invoice-coupon-check"><button class="button button-outline" id="validateInvoiceCoupon" type="button">التحقق من الخصم</button><p id="invoiceCouponMessage" class="form-message" aria-live="polite"></p></div>
+          </div>
+          <div id="activeCouponsSummary" class="active-coupons-summary"></div>
+          <div class="invoice-calculation" id="invoiceCalculation"></div>
+          <div class="admin-actions"><button class="button button-primary" id="createInvoiceButton" type="submit">حفظ الفاتورة وعرضها</button><button class="button button-outline" id="clearInvoiceButton" type="button">تفريغ الفاتورة</button></div>
+          <p id="manualInvoiceMessage" class="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <section id="ordersTab" class="admin-section">
+        <div class="section-heading"><div><span class="eyebrow">CUSTOMER ORDERS</span><h2>إدارة الطلبات</h2></div><span id="orderCount" class="muted"></span></div>
+        <div class="report-panel"><h3>إرسال إشعار للعملاء المشتركين</h3><form id="pushBroadcastForm" class="admin-form">
+          <label>عنوان الإشعار<input class="field" id="pushBroadcastTitle" maxlength="100" required></label>
+          <label>نص الإشعار<textarea class="field" id="pushBroadcastBody" rows="3" maxlength="240" required></textarea></label>
+          <label>الرابط عند فتح الإشعار<input class="field" id="pushBroadcastUrl" value="/" maxlength="180"></label>
+          <button class="button button-primary" type="submit">إرسال للمشتركين</button><p class="muted" id="pushBroadcastStatus" role="status"></p>
+        </form></div>
+        <div class="admin-filters"><input class="field" id="orderSearch" type="search" placeholder="رقم الطلب أو اسم العميل أو الهاتف"><select class="field" id="statusFilter"><option value="">جميع الحالات</option><option>طلبات جديدة</option><option>قيد مراجعة الطلب</option><option>تم التأكيد</option><option>قيد التوصيل</option><option>تم التسليم</option><option>ملغي</option></select><select class="field" id="orderSort"><option value="newest">الأحدث أولًا</option><option value="oldest">الأقدم أولًا</option></select></div>
+        <div id="ordersList" class="orders-list"><div class="empty-state">جارٍ تحميل الطلبات…</div></div>
+        <div id="orderDetail" class="order-detail hidden"></div>
+      </section>
+
+      <section id="productsTab" class="admin-section hidden">
+        <div class="section-heading"><div><span class="eyebrow">PRODUCT CATALOG</span><h2>إدارة المنتجات والمخزون</h2></div><span id="productsCount" class="muted"></span></div>
+        <form id="productForm" class="editor-panel" data-permission="products.manage">
+          <h3 id="productFormTitle">إضافة منتج</h3><input id="productId" type="hidden">
+          <div class="admin-form-grid">
+            <label>رقم المنتج <small>(اختياري — يُنشأ تلقائيًا)</small><input class="field" id="productNumber" maxlength="60"></label>
+            <label>اسم المنتج <small>(الحقل الوحيد المطلوب)</small><input class="field" id="productName" maxlength="160" required></label>
+            <label>القسم الأساسي <small>(اختياري)</small><select class="field" id="productCategory"></select></label><label>أقسام إضافية <small>(يمكن اختيار أكثر من قسم)</small><select class="field" id="productCategories" multiple size="4"></select></label>
+            <label>سعر البيع بالريال اليمني<input class="field" id="productPrice" type="number" min="0" step="1"></label><label data-permission="finance.view">سعر الشراء (سري للإدارة)<input class="field" id="productPurchasePrice" type="number" min="0" step="1" placeholder="اختياري"></label>
+            <label>اللون<input class="field" id="productColor" maxlength="100"></label>
+            <label>بلد التصنيع<input class="field" id="productOrigin" maxlength="100"></label>
+            <label>كمية المخزون<input class="field" id="productStock" type="number" min="0" step="1" placeholder="اختياري — الافتراضي 0"></label><label>حد تنبيه انخفاض المخزون<input class="field" id="productLowStock" type="number" min="0" step="1" placeholder="اختياري — الافتراضي 5"></label>
+            <label>حالة المنتج<select class="field" id="productStatus"><option value="available">متوفر</option><option value="unavailable">غير متوفر</option></select></label>
+          </div>
+          <label class="admin-label-block">وصف المنتج<textarea class="field" id="productDescription" rows="3" maxlength="2000"></textarea></label>
+          <div class="admin-form-grid">
+            <div class="image-upload-field"><label>الصورة الرئيسية (مطلوبة · JPG / PNG / WebP)<input class="field" id="mainImageFile" type="file" accept="image/jpeg,image/png,image/webp"><img id="mainImagePreview" class="upload-preview hidden" alt="معاينة الصورة الرئيسية"></label><div id="mainImageLinkWrap" class="image-link-wrap hidden"><input class="field" id="mainImageUrl" type="url" aria-label="رابط الصورة الرئيسية" readonly><a id="mainImageOpen" target="_blank" rel="noopener noreferrer">فتح الصورة الرئيسية</a></div></div>
+            <div class="image-upload-field"><label>الصورة الإضافية (مطلوبة · JPG / PNG / WebP)<input class="field" id="secondImageFile" type="file" accept="image/jpeg,image/png,image/webp"><img id="secondImagePreview" class="upload-preview hidden" alt="معاينة الصورة الإضافية"></label><div id="secondImageLinkWrap" class="image-link-wrap hidden"><input class="field" id="secondImageUrl" type="url" aria-label="رابط الصورة الإضافية" readonly><a id="secondImageOpen" target="_blank" rel="noopener noreferrer">فتح الصورة الإضافية</a></div></div>
+            <div class="image-upload-field"><label>ملف المنتج PDF (اختياري)<input class="field" id="productDocumentFile" type="file" accept="application/pdf"><small class="muted">ملف منفصل عن الصورة الرئيسية، حتى 15MB.</small></label><div id="productDocumentLinkWrap" class="image-link-wrap hidden"><input class="field" id="productDocumentUrl" type="url" aria-label="رابط ملف المنتج" readonly><a id="productDocumentOpen" target="_blank" rel="noopener noreferrer">فتح ملف PDF</a></div></div>
+          </div>
+          <progress id="uploadProgress" class="upload-progress hidden" max="100" value="0" aria-label="تقدم رفع الملف"></progress><p id="uploadMessage" class="form-message"></p>
+          <div class="admin-actions"><button class="button button-primary" id="saveProductButton" type="submit">حفظ المنتج</button><button class="button button-outline" id="clearProductButton" type="button">تفريغ الحقول</button></div>
+        </form>
+        <div class="report-panel" data-permission="finance.view"><h3>تسجيل توريد / شراء مخزون</h3><p class="muted">يسجل عملية الشراء ويزيد المخزون تلقائياً ويحفظ تكلفة الوحدة والمورد والمرجع في سجل التوريدات وحركة المخزون.</p><form id="inventoryPurchaseForm" class="admin-form"><div class="admin-form-grid"><label>المنتج<select class="field" id="inventoryPurchaseProduct" required><option value="">اختر المنتج</option></select></label><label>الكمية المستلمة<input class="field" id="inventoryPurchaseQuantity" type="number" min="1" step="1" required></label><label>تكلفة شراء الوحدة<input class="field" id="inventoryPurchaseCost" type="number" min="0" step="0.01" required></label><label>المورد<input class="field" id="inventoryPurchaseSupplier" maxlength="160"></label><label>رقم الفاتورة / المرجع<input class="field" id="inventoryPurchaseReference" maxlength="100"></label><label>ملاحظة<input class="field" id="inventoryPurchaseNote" maxlength="500"></label></div><label><input id="inventoryPurchaseUpdateCost" type="checkbox" checked> تحديث سعر الشراء المعتمد للمنتج إلى تكلفة الوحدة الجديدة</label><button class="button button-primary" id="inventoryPurchaseSave" type="submit">تسجيل التوريد وزيادة المخزون</button></form><h4>سجل آخر التوريدات</h4><div id="inventoryPurchasesList" class="low-stock-list"></div></div>
+        <div class="product-list-toolbar"><h3>قائمة المنتجات</h3><input class="field" id="adminProductSearch" type="search" placeholder="ابحث باسم المنتج أو رقمه أو لونه"></div>
+        <div class="archive-switch" data-permission="products.manage"><button class="button button-primary" id="showActiveProducts" type="button">المنتجات الحالية</button><button class="button button-outline" id="showArchivedProducts" type="button">أرشيف المنتجات <span id="archivedProductsCount">0</span></button></div>
+        <div id="adminProductsList" class="admin-products-list"></div>
+        <div id="archivedProductsList" class="admin-products-list hidden"></div>
+      </section>
+
+      <section id="reportsTab" class="admin-section hidden">
+        <div class="section-heading"><div><span class="eyebrow">STORE INSIGHTS</span><h2>التقارير ومراقبة المخزون</h2></div><button class="button button-outline" id="exportOrdersButton" type="button">تصدير الطلبات CSV</button></div>
+        <div id="reportSummary" class="report-grid"></div><div id="financeSummary" class="report-grid"></div>
+        <div class="report-panel"><h3>صافي الأرباح والتقارير الزمنية</h3><div class="admin-form-grid"><label>من تاريخ<input class="field" id="reportStart" type="date"></label><label>إلى تاريخ<input class="field" id="reportEnd" type="date"></label><div><button class="button button-primary" id="applyReportDates" type="button">تحديث التقرير</button></div></div><div id="periodReportSummary" class="report-grid"></div><div class="section-heading"><h3>التقرير اليومي</h3></div><div id="dailyReportList" class="low-stock-list"></div><div class="section-heading" style="margin-top:16px"><h3>التقرير الشهري</h3></div><div id="monthlyReportList" class="low-stock-list"></div><div class="section-heading" style="margin-top:16px"><h3>التقرير السنوي</h3></div><div id="yearlyReportList" class="low-stock-list"></div><p class="muted">يُحتسب صافي الربح = إيراد المنتجات بعد الخصم − تكلفة البضاعة المباعة − المصروفات المسجلة. رسوم التوصيل لا تُعامل كربح منتجات. تُحتسب المبيعات المسلّمة فقط ضمن الربح المحقق.</p></div>
+        <div class="report-panel"><h3>تسجيل المصروفات</h3><form id="expenseForm" class="admin-form" data-permission="expenses.manage"><input id="expenseId" type="hidden"><div class="admin-form-grid"><label>تاريخ المصروف<input class="field" id="expenseDate" type="date" required></label><label>تصنيف المصروف<input class="field" id="expenseCategory" maxlength="80" placeholder="إيجار، نقل، تسويق..." required></label><label>المبلغ بالريال<input class="field" id="expenseAmount" type="number" min="0.01" step="0.01" required></label><label>البيان<input class="field" id="expenseDescription" maxlength="500"></label></div><div class="admin-actions"><button class="button button-primary" type="submit">حفظ المصروف</button><button class="button button-outline" id="expenseClear" type="button">تفريغ</button></div></form><div id="expensesList" class="low-stock-list"></div></div>
+        <div class="report-panel"><h3>رسوم التوصيل حسب المحافظة والمديرية</h3><form id="deliveryZoneForm" class="admin-form" data-permission="delivery.manage"><input id="deliveryZoneId" type="hidden"><div class="admin-form-grid"><label>المحافظة<select class="field" id="deliveryGovernorate" required><option>أمانة العاصمة</option><option>محافظة صنعاء</option><option>ذمار</option><option>عدن</option><option>إب</option><option>الحديدة</option><option>مأرب</option><option>حضرموت</option><option>أخرى</option></select></label><label>المديرية (فارغ = السعر الافتراضي للمحافظة)<input class="field" id="deliveryDistrict" maxlength="100"></label><label>رسوم التوصيل<input class="field" id="deliveryFee" type="number" min="0" step="1" required></label><label><span>حالة التعرفة</span><span><input id="deliveryZoneActive" type="checkbox" checked> فعالة</span></label></div><div class="admin-actions"><button class="button button-primary" type="submit">حفظ رسوم التوصيل</button><button class="button button-outline" id="deliveryZoneClear" type="button">تفريغ</button></div></form><div id="deliveryZonesList" class="low-stock-list"></div><p class="muted">يتم تطبيق سعر المديرية أولًا، ثم سعر المحافظة الافتراضي، ثم التعرفة الاحتياطية عند عدم وجود إعداد.</p></div>
+        <div class="report-panel"><p class="muted">ملاحظة محاسبية: أدخل سعر الشراء لكل منتج قديم قبل الاعتماد على أرباحه؛ المنتجات والطلبات السابقة للترقية لا تحتوي تكلفة تاريخية موثقة وستظهر تكلفتها القديمة صفرًا.</p><div class="section-heading"><div><h3>تنبيهات المخزون المنخفض</h3><p>المنتجات التي وصلت إلى 5 قطع أو أقل</p></div></div><div id="lowStockList" class="low-stock-list"></div></div>
+        <div class="report-panel"><h3>ملاحظات تشغيلية</h3><ul class="admin-notes"><li>راجع الطلبات الجديدة يوميًا وحدّث حالتها بعد التواصل مع العميل.</li><li>أكد الطلب أولًا لحجز المخزون، ثم سجّل «تم التسليم» بعد استلام العميل؛ عندها يخصم المخزون فعليًا. إلغاء الطلب يحرر الحجز.</li><li>صدّر الطلبات دوريًا واحتفظ بنسخة احتياطية خارجية.</li><li>راجع المنتجات منخفضة المخزون قبل إطلاق أي حملة إعلانية.</li></ul></div>
+      </section>
+
+      <section id="receiptsTab" class="admin-section hidden" data-permission="receipts.manage">
+        <div class="section-heading"><div><span class="eyebrow">PAYMENT RECEIPTS</span><h2>سندات القبض والدفعات الجزئية</h2><p class="muted">إصدار سند جديد أو تصحيح/حذف سند سابق، مع حفظ سجل التعديلات.</p></div></div>
+        <div class="report-panel"><h3>سند قبض يدوي مستقل للطباعة</h3><div class="admin-form-grid"><label>اسم العميل<input class="field" id="manualReceiptName" maxlength="120" required></label><label>المحافظة<input class="field" id="manualReceiptGovernorate" maxlength="100" required></label><label>المديرية<input class="field" id="manualReceiptDistrict" maxlength="100" required></label><label>رقم الطلب<input class="field" id="manualReceiptOrder" maxlength="40" required></label><label>المبلغ المستلم (ريال يمني)<input class="field" id="manualReceiptAmount" type="number" min="1" step="1" required></label><label>اسم المستلم (اختياري)<input class="field" id="manualReceiptReceiver" maxlength="120"></label></div><button class="button button-primary" type="button" id="manualReceiptPrint">إنشاء وطباعة السند</button></div><div class="report-panel"><h3>سجل إيصالات استلام المبالغ</h3><form id="receiptForm" class="admin-form" data-permission="receipts.manage"><div class="admin-form-grid"><label>الطلب<select class="field" id="receiptOrder" required></select><small id="receiptBalanceMessage" class="muted">اختر الطلب لعرض المبلغ المتبقي.</small></label><label>المبلغ المستلم<input class="field" id="receiptAmount" type="number" min="1" step="1" required></label><label>طريقة الدفع<input class="field" id="receiptMethod" value="نقدًا" maxlength="40"></label><label>ملاحظة / مرجع<input class="field" id="receiptNote" maxlength="300"></label></div><button class="button button-primary" type="submit">حفظ سند القبض</button></form><div id="receiptsList" class="low-stock-list"></div></div>
+      </section>
+
+      <section id="customersTab" class="admin-section hidden">
+        <div class="section-heading"><div><span class="eyebrow">CUSTOMER FILES</span><h2>إدارة ملفات العملاء</h2><p class="muted">ملف موحّد للعميل يضم بياناته وسجل فواتيره ومدفوعاته والرصيد المتبقي.</p></div><span id="customersCount" class="muted"></span></div>
+        <input class="field" id="customerSearch" type="search" placeholder="ابحث باسم العميل أو الهاتف أو المحافظة" style="margin-bottom:12px">
+        <form id="customerForm" class="editor-panel hidden" data-permission="customers.manage"><h3>تعديل ملف العميل</h3><input id="customerId" type="hidden"><div class="admin-form-grid"><label>اسم العميل<input class="field" id="customerFullName" maxlength="120" required></label><label>الهاتف الأساسي<input class="field" id="customerPhone" maxlength="32" required></label><label>هاتف إضافي<input class="field" id="customerAlternatePhone" maxlength="32"></label><label>المحافظة<input class="field" id="customerGovernorate" maxlength="80" required></label><label>المديرية<input class="field" id="customerDistrict" maxlength="100" required></label></div><label class="admin-label-block">العنوان التفصيلي<textarea class="field" id="customerAddress" rows="2" maxlength="500" required></textarea></label><label class="admin-label-block">ملاحظات داخلية<textarea class="field" id="customerNotes" rows="2" maxlength="1200"></textarea></label><div class="admin-actions"><button class="button button-primary" type="submit">حفظ بيانات العميل</button><button class="button button-outline" id="customerCancel" type="button">إلغاء</button></div></form>
+        <div id="customerDetail" class="report-panel hidden"></div><div id="customersList" class="low-stock-list"></div>
+      </section>
+
+      <section id="managementTab" class="admin-section hidden">
+        <div class="section-heading"><div><span class="eyebrow">OWNER AUDIT LOG</span><h2>سجل عمليات الإدارة</h2><p class="muted">لوحة الإدارة مخصصة لحساب المالك فقط؛ لا توجد حسابات موظفين.</p></div></div>
+        <div class="report-panel"><h3>العمليات المسجلة</h3><div id="adminAuditList" class="low-stock-list"></div></div>
+      </section>
+
+      <section id="couponsTab" class="admin-section hidden" data-permission="discounts.manage">
+        <div class="section-heading"><div><span class="eyebrow">DISCOUNT MANAGEMENT</span><h2>إدارة كوبونات الخصم</h2></div></div>
+        <form id="couponForm" class="editor-panel"><h3>إنشاء / تعديل كوبون</h3><input id="couponId" type="hidden"><div class="admin-form-grid">
+          <label>رمز الكوبون<input class="field" id="couponCode" maxlength="40" required placeholder="LAMSA10"></label>
+          <label>نوع الخصم<select class="field" id="couponType"><option value="percentage">نسبة مئوية %</option><option value="fixed">مبلغ ثابت</option></select></label>
+          <label>قيمة الخصم<input class="field" id="couponValue" type="number" min="1" step="0.01" required></label>
+          <label>الحد الأدنى للطلب<input class="field" id="couponMin" type="number" min="0" step="1" value="0"></label>
+          <label>عدد مرات الاستخدام (فارغ = مفتوح)<input class="field" id="couponMax" type="number" min="1" step="1"></label>
+          <label>بداية الخصم (اختياري)<input class="field" id="couponStart" type="datetime-local"></label>
+          <label>تاريخ الانتهاء<input class="field" id="couponExpiry" type="datetime-local"></label>
+          <label>أقصى مبلغ للخصم (اختياري)<input class="field" id="couponMaxDiscount" type="number" min="0" step="0.01"></label>
+          <label>المنتجات المشمولة (معرّفات مفصولة بفواصل)<input class="field" id="couponIncludeProducts" placeholder="اتركه فارغاً لكل المنتجات"></label>
+          <label>الأقسام المشمولة (معرّفات UUID مفصولة بفواصل)<input class="field" id="couponIncludeCategories" placeholder="اختياري"></label>
+          <label>المنتجات المستثناة (معرّفات مفصولة بفواصل)<input class="field" id="couponExcludeProducts" placeholder="اختياري"></label>
+          <label>الأقسام المستثناة (معرّفات UUID مفصولة بفواصل)<input class="field" id="couponExcludeCategories" placeholder="اختياري"></label>
+        </div>
+        <label><input id="couponFirstOrder" type="checkbox"> للطلب الأول فقط</label>
+        <label><input id="couponAllowPromotions" type="checkbox"> يسمح بتطبيقه على المنتجات المخفضة بعروض</label>
+        <label><input id="couponActive" type="checkbox" checked> الكوبون نشط</label><div class="admin-actions"><button class="button button-primary" type="submit">حفظ الكوبون</button><button class="button button-outline" id="couponClear" type="button">تفريغ</button></div></form>
+        <div id="couponsList" class="low-stock-list"></div>
+      </section>
+
+      <section id="promotionsTab" class="admin-section hidden" data-permission="discounts.manage">
+        <div class="section-heading"><div><span class="eyebrow">PRODUCT-SPECIFIC CAMPAIGNS</span><h2>إدارة العروض والخصومات</h2><p class="muted">اختر منتجات المتجر الحالية وحدد سعراً ومدة مستقلة لكل منتج. تُحفظ الأسعار الأصلية ولا تتغير الطلبات السابقة.</p></div></div>
+        <form id="promotionForm" class="editor-panel">
+          <h3 id="promotionFormTitle">إنشاء عرض جديد</h3><input id="promotionId" type="hidden">
+          <div class="admin-form-grid">
+            <label>اسم العرض<input class="field" id="promotionName" maxlength="160" required placeholder="عرض نهاية الموسم"></label>
+            <label>حالة العرض<select class="field" id="promotionStatus"><option value="draft">مسودة</option><option value="active">مفعّل</option><option value="paused">متوقف</option></select></label>
+            <label>بداية العرض<input class="field" id="promotionStart" type="datetime-local" required></label>
+            <label>نهاية العرض<input class="field" id="promotionEnd" type="datetime-local" required></label>
+            <label>ترتيب العرض<input class="field" id="promotionSort" type="number" step="1" value="0"></label>
+            <label>بانر العرض (اختياري)<input class="field" id="promotionBannerFile" type="file" accept="image/jpeg,image/png,image/webp"><small id="promotionBannerMessage" class="muted">اختر صورة ليتم رفعها إلى ImageKit تلقائياً.</small></label>
+            <label>وجهة البانر<select class="field" id="promotionBannerTargetType"><option value="none">بدون رابط</option><option value="product">منتج</option><option value="promotion">صفحة العروض</option><option value="url">رابط خارجي HTTPS</option></select></label>
+            <label>معرّف المنتج أو الرابط<input class="field" id="promotionBannerTargetId" maxlength="500" placeholder="رقم المنتج أو رابط https://"></label>
+          </div>
+          <label class="admin-label-block">وصف العرض<textarea class="field" id="promotionDescription" rows="2" maxlength="2000"></textarea></label>
+          <label class="admin-label-block"><input id="promotionShowOnStore" type="checkbox" checked> إظهار العرض في المتجر وصفحة العروض</label>
+          <label class="admin-label-block"><input id="promotionApplyDiscount" type="checkbox" checked> تطبيق الخصم على الأسعار والسلة والطلبات (حتى لو أخفيت العرض)</label>
+          <p class="muted">إخفاء العرض يوقف تطبيق الخصم افتراضياً. لا يستمر الخصم أثناء الإخفاء إلا عند تفعيل الخيار أعلاه بشكل صريح.</p>
+          <div class="promotion-picker-head"><h3>اختيار المنتجات الموجودة في المتجر</h3><span id="promotionSelectedCount" class="muted">0 منتج مختار</span></div>
+          <div class="product-list-toolbar"><input class="field" id="promotionProductSearch" type="search" placeholder="ابحث باسم المنتج أو رقمه"><select class="field" id="promotionProductCategory"><option value="">كل الأقسام</option></select><button class="button button-outline" id="promotionSelectAll" type="button">تحديد النتائج</button></div>
+          <div id="promotionProductsPicker" class="promotion-products-picker"></div>
+          <section class="promotion-preview-panel"><h3>معاينة العرض قبل الحفظ</h3><div id="promotionPreview"><p class="muted">ستظهر معاينة المنتجات المختارة وأسعارها المخفضة هنا.</p></div></section>
+          <div class="admin-actions"><button class="button button-primary" type="submit" id="savePromotionButton">حفظ العرض</button><button class="button button-outline" id="savePromotionDraftButton" type="button">حفظ كمسودة</button><button class="button button-outline" id="clearPromotionButton" type="button">عرض جديد / تفريغ</button></div>
+        </form>
+        <div class="report-panel"><h3>العروض المسجلة</h3><div id="promotionsList" class="low-stock-list"></div></div>
+      </section>
+
+      <section id="experienceTab" class="admin-section hidden">
+        <div class="section-heading"><div><span class="eyebrow">LAMSA HOMEPAGE STUDIO</span><h2>إعداد الصفحة الرئيسية</h2><p class="muted">تحكم في عنوان الواجهة والشريط الإعلاني وترتيب أقسام المتجر.</p></div></div>
+        <div class="report-panel"><h3>محتوى الواجهة</h3><form id="homepageSettingsForm" class="admin-form">
+          <label>نوع الإعداد<select class="field" id="homepageSettingKey"><option value="hero">مقدمة الصفحة</option><option value="announcement">الشريط الإعلاني</option><option value="theme">الألوان</option><option value="footer">التذييل</option></select></label>
+          <label>القيمة<textarea class="field" id="homepageSettingValue" rows="5" required>{}</textarea></label>
+          <button class="button button-primary" type="submit">حفظ إعداد الصفحة</button>
+        </form></div>
+        <div class="report-panel"><h3>إدارة أقسام الصفحة الرئيسية</h3><p class="muted">تحكم في الترتيب والإظهار والإخفاء ومدة الظهور، وأضف بانرات مرتبطة بمنتج أو صفحة العروض. يتم حفظ الإعدادات في Supabase.</p>
+          <div id="homepageSectionEditor" class="homepage-section-editor"></div>
+          <div class="admin-actions"><button class="button button-outline" id="addHomepageBanner" type="button">إضافة بانر / قسم</button><button class="button button-primary" id="saveHomepageSections" type="button">حفظ جميع إعدادات الأقسام</button></div>
+        </div>
+        <div class="report-panel"><h3>الحملات التسويقية وقياس UTM</h3><p class="muted">تُحفظ الحملات في قاعدة البيانات، وتُسجل أحداث الإسناد عند وجود utm_campaign. لا يعني إنشاء الحملة إرسال رسائل للعملاء.</p>
+          <form id="marketingCampaignForm" class="admin-form"><input id="marketingCampaignId" type="hidden"><div class="admin-form-grid"><label>اسم الحملة<input class="field" id="marketingCampaignName" maxlength="140" required></label><label>رمز الحملة<input class="field" id="marketingCampaignCode" maxlength="80" pattern="[A-Za-z0-9_-]{3,80}" required></label><label>المصدر UTM<input class="field" id="marketingUtmSource" maxlength="100" placeholder="instagram"></label><label>الوسيط UTM<input class="field" id="marketingUtmMedium" maxlength="100" placeholder="social"></label><label>اسم الحملة UTM<input class="field" id="marketingUtmName" maxlength="100"></label><label>مسار صفحة الهبوط<input class="field" id="marketingLandingPath" value="/" maxlength="300"></label><label>البداية<input class="field" id="marketingStartsAt" type="datetime-local"></label><label>النهاية<input class="field" id="marketingEndsAt" type="datetime-local"></label><label>الحالة<select class="field" id="marketingCampaignStatus"><option value="draft">مسودة</option><option value="scheduled">مجدولة</option><option value="active">نشطة</option><option value="paused">متوقفة مؤقتاً</option><option value="ended">منتهية</option></select></label></div><label class="admin-label-block">وصف الحملة<textarea class="field" id="marketingCampaignDescription" rows="2" maxlength="1200"></textarea></label><div class="admin-actions"><button class="button button-primary" type="submit">حفظ الحملة</button><button class="button button-outline" id="clearMarketingCampaign" type="button">حملة جديدة</button></div><p id="marketingCampaignStatusMessage" class="form-message" role="status"></p></form><div id="marketingCampaignList" class="low-stock-list"></div><div id="marketingCampaignReport" class="low-stock-list"></div></div>
+        <div class="report-panel"><h3>رسائل وإشعارات الحملات</h3><p class="muted">الإرسال المجدول المتاح حالياً هو Web Push فقط، وللمشتركين الذين وافقوا صراحةً على التسويق. رفض الإشعارات لا يؤثر على الطلب. البريد وWhatsApp API يحتاجان إعداد مفاتيح وموافقات مزودي الخدمة.</p>
+          <form id="campaignMessageForm" class="admin-form"><input id="campaignMessageId" type="hidden"><label>عنوان الإشعار<input class="field" id="campaignMessageTitle" maxlength="140" required></label><label>محتوى الإشعار<textarea class="field" id="campaignMessageBody" rows="3" maxlength="1200" required></textarea></label><div class="admin-form-grid"><label>رابط صورة (اختياري)<input class="field" id="campaignMessageImage" type="url" placeholder="https://..."></label><label>الرابط عند الفتح<input class="field" id="campaignMessageUrl" value="/" required></label><label>موعد الإرسال<input class="field" id="campaignMessageSchedule" type="datetime-local"></label><label>الإجراء<select class="field" id="campaignMessageStatus"><option value="draft">حفظ كمسودة</option><option value="scheduled">جدولة الإرسال</option></select></label></div><div class="admin-actions"><button class="button button-primary" type="submit">حفظ الرسالة</button><button class="button button-outline" id="clearCampaignMessage" type="button">رسالة جديدة</button></div><p id="campaignMessageStatusText" class="form-message" role="status"></p></form><div id="campaignMessagesList" class="low-stock-list"></div></div>
+        <div class="report-panel"><h3>مراجعة تقييمات العملاء</h3><p class="muted">تظهر التقييمات الموثقة من طلبات مسلّمة فقط، ولا تنشر إلا بعد موافقتك.</p><div id="adminReviewsQueue" class="low-stock-list"></div><h4>بلاغات التقييمات</h4><div id="adminReviewReports" class="low-stock-list"></div></div>
+      </section>
+      <section id="categoriesTab" class="admin-section hidden">
+        <div class="section-heading"><div><span class="eyebrow">STORE CATEGORIES</span><h2>إدارة الأقسام</h2></div></div>
+        <form id="categoryForm" class="admin-form category-editor-form"><input id="categoryEditId" type="hidden"><div class="admin-form-grid"><label>اسم القسم<input class="field" id="newCategoryName" placeholder="اسم القسم" maxlength="80" required></label><label>الرابط المختصر<input class="field" id="categorySlug" maxlength="90" placeholder="summer"></label><label>القسم الرئيسي<select class="field" id="categoryParent"><option value="">قسم رئيسي</option></select></label><label>الترتيب<input class="field" id="categorySort" type="number" value="99"></label><label>عدد المنتجات في الصفحة<input class="field" id="categoryPageSize" type="number" min="6" max="100" value="24"></label><label>ترتيب المنتجات<select class="field" id="categorySortMode"><option value="manual">يدوي</option><option value="price_asc">السعر الأقل</option><option value="price_desc">السعر الأعلى</option><option value="newest">الأحدث</option><option value="best_selling">الأكثر مبيعاً</option></select></label><label>طريقة العرض<select class="field" id="categoryDisplay"><option value="grid">شبكة</option><option value="cards">بطاقات</option><option value="list">قائمة</option></select></label><label>رابط صورة القسم<input class="field" id="categoryImage" type="url" placeholder="https://..."></label><label>رابط الغلاف<input class="field" id="categoryCover" type="url" placeholder="https://..."></label></div><label>وصف القسم<textarea class="field" id="categoryDescription" rows="2" maxlength="1200"></textarea></label><div class="admin-form-grid"><label><input type="checkbox" id="categoryActive" checked> نشط</label><label><input type="checkbox" id="categoryPublished" checked> منشور للعملاء</label><label><input type="checkbox" id="categoryFeatured"> مميز في الرئيسية</label><label><input type="checkbox" id="categoryOutOfStock"> إظهار المنتجات النافدة</label></div><div class="admin-actions"><button class="button button-primary" type="submit">حفظ القسم</button><button class="button button-outline" id="categoryClear" type="button">قسم جديد / مسح</button></div></form>
+        <div id="categoriesList" class="categories-list"></div>
+      </section>
+      <section id="servicesTab" class="admin-section hidden"><div class="section-heading"><div><span class="eyebrow">FREE TIER & INTEGRATIONS</span><h2>الخدمات والاستهلاك</h2></div><button class="button button-outline" id="refreshServices" type="button">تحديث الحالة</button></div><p class="muted">حالة الإعداد والاتصال والعدادات الداخلية. حدود الخطط الخارجية لا تُقرأ تلقائياً ما لم توفر الخدمة API رسمياً ومفاتيح قراءة آمنة.</p><div id="servicesStatusList" class="low-stock-list"></div><div class="report-panel"><h3>عدادات الاستخدام الداخلية المسجلة</h3><p class="muted">الأرقام التالية من أحداث وعدادات التطبيق المسجلة في قاعدة البيانات، وليست بديلاً عن عدادات مزود الاستضافة أو التخزين.</p><div id="internalUsageList" class="low-stock-list"></div></div><div class="report-panel"><h3>تنبيه حدود الخطط المجانية</h3><p class="muted">أدخل الحدود التي تظهر لك في لوحات الخدمات. هذه حدود مرجعية يدوية وليست قراءة تلقائية من المزود.</p><div id="serviceBudgetEditor" class="low-stock-list"></div><button class="button button-primary" id="saveServiceBudgets" type="button">حفظ حدود التنبيه</button><p id="serviceBudgetMessage" class="form-message" role="status"></p></div></section>
+    </section>
+  </main>
+  <div id="adminToast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+const root=process.cwd();
+test("3.11.0 delivery drivers require active assignment for delivery and keep driver details private",()=>{
+ const orders=fs.readFileSync(path.join(root,"netlify/functions/orders.mjs"),"utf8");
+ const drivers=fs.readFileSync(path.join(root,"netlify/functions/delivery-drivers.mjs"),"utf8");
+ const admin=fs.readFileSync(path.join(root,"public/assets/admin.js"),"utf8");
+ const migration=fs.readFileSync(path.join(root,"supabase/migrations/20261210_3110_delivery_drivers.sql"),"utf8");
+ assert.match(orders,/اختر المندوب قبل تحويل الطلب إلى قيد التوصيل/);
+ assert.match(orders,/active=eq\.true/);
+ assert.match(orders,/delivery_driver_name/);
+ assert.match(orders,/requiresOwnerApproval:true/);
+ assert.doesNotMatch(orders,/WHATSAPP_DISPATCH_TEMPLATE/);
+ assert.match(orders,/savedOrder\?\.id\s*===\s*orderId/);
+ assert.match(drivers,/verifySession/);
+ assert.match(drivers,/orders\.manage/);
+ assert.match(admin,/deliveryDriverSelect/);
+ assert.match(admin,/إضافة مندوب \(الاسم والرقم\)/);
+ assert.match(migration,/enable row level security/i);
+ assert.match(migration,/revoke all on public\.delivery_drivers from public,anon,authenticated/i);
+});
