@@ -1,0 +1,57 @@
+name: Extract Lamsa source archive
+on:
+  push:
+    branches:
+      - feature/lamsa-store-build
+    paths:
+      - .github/workflows/extract-project.yml
+      - SOURCE-EXTRACTION-STATUS.md
+permissions:
+  contents: write
+jobs:
+  extract-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout development branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/lamsa-store-build
+          fetch-depth: 0
+      - name: Download archive from main branch
+        run: |
+          git fetch origin main --depth=1
+          git show origin/main:Lamsa-Store-3.12.2-Local-Fixes.zip > /tmp/lamsa-source.zip
+          mkdir -p /tmp/lamsa-source
+          unzip -q /tmp/lamsa-source.zip -d /tmp/lamsa-source
+          SOURCE_DIR="$(find /tmp/lamsa-source -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          test -f "$SOURCE_DIR/package.json"
+          rsync -a "$SOURCE_DIR"/ ./ \
+            --exclude='.env' \
+            --include='.env.example' \
+            --exclude='.env.*' \
+            --exclude='.github/' \
+            --exclude='*.zip' \
+            --exclude='node_modules/' \
+            --exclude='.netlify/' \
+            --exclude='extract-project.yml'
+          test -f package.json
+          test -d netlify/functions
+          test -d public
+          test -d supabase/migrations
+      - name: Check for accidental secret files
+        run: |
+          if find . -type f \( -name '.env' -o -name '*.pem' -o -name '*.p12' -o -name 'id_rsa' \) -not -path './.git/*' | grep -q .; then
+            echo 'A private credential file was found; refusing to commit.'
+            exit 1
+          fi
+      - name: Commit extracted source
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'No source changes to commit.'
+          else
+            git commit -m 'Extract Lamsa store source files'
+            git push origin HEAD:feature/lamsa-store-build
+          fi

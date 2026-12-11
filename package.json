@@ -1,0 +1,17 @@
+{
+  "name": "lamsa-yemen-store",
+  "version": "3.12.2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-project.mjs && node --test",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "web-push": "3.6.7",
+    "pdfkit": "^0.17.2"
+  }
+}
