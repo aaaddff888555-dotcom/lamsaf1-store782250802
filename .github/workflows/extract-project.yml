@@ -26,7 +26,9 @@ jobs:
           test -f "$SOURCE_DIR/package.json"
           rsync -a "$SOURCE_DIR"/ ./ \
             --exclude='.env' \
+            --include='.env.example' \
             --exclude='.env.*' \
+            --exclude='.github/' \
             --exclude='*.zip' \
             --exclude='node_modules/' \
             --exclude='.netlify/' \
