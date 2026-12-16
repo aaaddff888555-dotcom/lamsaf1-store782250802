@@ -217,7 +217,7 @@ const storefrontHtml = await readFile(path.join(root, "public/index.html"), "utf
 const performanceConfig = await readFile(path.join(root, "netlify.toml"), "utf8");
 const productApi = await readFile(path.join(root, "netlify/functions/products.mjs"), "utf8");
 for (const [label, ok] of [
-  ["release version is 3.12.2", releasePackage.version === "3.12.2"],
+  ["release version is 3.12.3", releasePackage.version === "3.12.3"],
   ["optimized WebP brand artwork exists and is referenced", await access(path.join(root, "public/assets/branding/lamsa-logo-optimized.webp")).then(() => true).catch(() => false) && storefrontHtml.includes("lamsa-logo-optimized.webp")],
   ["storefront has a keyboard skip link", storefrontHtml.includes('class="skip-link"') && storefrontHtml.includes('href="#home"')],
   ["focus-visible and reduced-motion accessibility styles exist", performanceCss.includes(":focus-visible") && performanceCss.includes("prefers-reduced-motion:reduce")],
@@ -225,7 +225,7 @@ for (const [label, ok] of [
   ["product endpoint supports bounded optional pagination", productApi.includes("paginationRequested") && productApi.includes("requestedLimit > 100") && productApi.includes("hasMore: rows.length === limit")],
   ["owner dashboard reload function is implemented", (await readFile(path.join(root, "public/assets/admin.js"), "utf8")).includes("async function loadAll()")],
   ["stock restoration follows current quantity", productApi.includes('status: stockQty > 0 ? "available" : "unavailable"')],
-  ["service worker shell version advances for release update", (await readFile(path.join(root, "public/service-worker.js"), "utf8")).includes("lamsa-shell-v18")],
+  ["service worker shell version advances for release update", (await readFile(path.join(root, "public/service-worker.js"), "utf8")).includes("lamsa-shell-v19")],
 ]) {
   if (!ok) { failed = true; console.error(`FAIL 3.9.7 release check: ${label}`); }
   else console.log(`PASS 3.9.7 release check: ${label}`);
@@ -263,8 +263,7 @@ for (const [label, ok] of [
   else console.log(`PASS 3.9.7 feature check: ${label}`);
 }
 
-if (failed) process.exit(1);
-console.log(`\nProject verification passed for ${files.length} JavaScript files. This is local verification only; it does not connect to Netlify, Supabase, ImageKit, GitLab, GitHub, Cloudflare, or WhatsApp.`);
+console.log(`\nProject verification passed for ${files.length} JavaScript files. Live provider integrations still require separate deployment and service-side tests.`);
 
 const storeEventFn = await readFile(path.join(root,"netlify/functions/store-events.mjs"),"utf8");
 const pushFn = await readFile(path.join(root,"netlify/functions/admin-push.mjs"),"utf8");
@@ -276,3 +275,5 @@ const customerChatBackend = await readFile(path.join(root,"netlify/functions/cus
 if (!customerChatBackend.includes("order_tracking_access") || !customerChatBackend.includes("token_hash=eq") || !customerChatBackend.includes("order_updates_consent!==true")) {
   failed = true; console.error("FAIL customer hub must bind data and push consent to a verified guest order");
 } else console.log("PASS guest customer hub verifies order ownership before messages and push subscriptions");
+
+if (failed) process.exit(1);
