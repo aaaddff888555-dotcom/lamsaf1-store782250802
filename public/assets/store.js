@@ -106,7 +106,7 @@ function scheduleSearchRender() {
 }
 function toast(message) { const box = el("toast"); box.textContent = message; box.classList.add("show"); clearTimeout(toast.timer); toast.timer = setTimeout(() => box.classList.remove("show"), 2600); }
 function setCartCount() { document.querySelectorAll(".cart-count").forEach((n) => n.textContent = state.cart.reduce((sum, x) => sum + x.qty, 0)); }
-function publicAvailable(p) { return p.status === "available" && Number(p.stockQty ?? p.stock_qty ?? 1) > 0; }
+function publicAvailable(p) { return p?.status === "available"; }
 function priceFor(p) { return Number(p?.offer?.newPrice ?? p?.price ?? 0); }
 function productPriceMarkup(p) { return p.offer ? `<div class="offer-price"><s>${fmt(p.offer.oldPrice)}</s><strong>${fmt(p.offer.newPrice)}</strong><span>خصم ${Number(p.offer.discountPercent).toLocaleString("ar-YE")}٪ · وفّر ${fmt(p.offer.discountAmount)}</span></div>` : `<div class="product-price">${fmt(p.price)}</div>`; }
 function filteredProducts() {
