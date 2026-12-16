@@ -8,7 +8,7 @@ const safeUrl = (value) => {
   if (!value) return "";
   try { const url = new URL(String(value)); return url.protocol === "https:" ? url.toString() : ""; } catch { return ""; }
 };
-function productView(row, admin = false, withCost = false, offer = null, categories = null) {
+export function productView(row, admin = false, withCost = false, offer = null, categories = null) {
   const physicalQty = Number(row.stock_qty || 0);
   const reservedQty = Number(row.reserved_qty || 0);
   const sellableQty = Math.max(0, physicalQty - reservedQty);
@@ -44,9 +44,13 @@ function productView(row, admin = false, withCost = false, offer = null, categor
       bannerTargetId: offer.banner_target_id || "",
     } : null,
   };
-  view.stockQty = admin ? physicalQty : sellableQty;
-  view.availableQty = sellableQty;
-  if (admin) { view.reservedQty = reservedQty; view.lowStockThreshold = Number(row.low_stock_threshold ?? 5); }
+  // Inventory quantities are private owner data. Public clients receive availability only.
+  if (admin) {
+    view.stockQty = physicalQty;
+    view.availableQty = sellableQty;
+    view.reservedQty = reservedQty;
+    view.lowStockThreshold = Number(row.low_stock_threshold ?? 5);
+  }
   if (withCost) view.purchasePrice = Number(row.purchase_price || 0);
   return view;
 }
