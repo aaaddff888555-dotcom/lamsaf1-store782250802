@@ -23,10 +23,13 @@ test("store publish run migration is additive and protected from public roles", 
   assert.match(schema, /create table if not exists public\.store_publish_runs/i);
 });
 
-test("public catalog availability subtracts reserved stock", async () => {
+test("public catalog exposes availability only and keeps inventory quantities owner-only", async () => {
   const source = await read("../netlify/functions/products.mjs");
+  const store = await read("../public/assets/store.js");
   assert.match(source, /const sellableQty = Math\.max\(0, physicalQty - reservedQty\)/);
-  assert.match(source, /view\.stockQty = admin \? physicalQty : sellableQty/);
+  assert.match(source, /if \(admin\) \{[\s\S]*view\.stockQty = physicalQty;[\s\S]*view\.availableQty = sellableQty/);
+  assert.doesNotMatch(source, /view\.stockQty = admin \? physicalQty : sellableQty/);
+  assert.match(store, /function publicAvailable\(p\) \{ return p\?\.status === "available"; \}/);
   assert.match(source, /stock_qty,reserved_qty/);
 });
 
