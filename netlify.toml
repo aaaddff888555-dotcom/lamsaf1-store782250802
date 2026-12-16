@@ -8,7 +8,7 @@
   included_files = ["netlify/functions/assets/**"]
 
 [build.environment]
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
 
 [[headers]]
   for = "/*"
