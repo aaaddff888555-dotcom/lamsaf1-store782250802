@@ -24,5 +24,5 @@ test("checkout remains server-confirmed and does not clear the cart on network f
 });
 test("store extras script is deferred and service worker cache version is advanced",()=>{
   assert.match(html,/<script src="\/assets\/store-extras\.js" type="module" defer>/);
-  assert.match(sw,/lamsa-shell-v18/);
+  assert.match(sw,/lamsa-shell-v19/);
 });
