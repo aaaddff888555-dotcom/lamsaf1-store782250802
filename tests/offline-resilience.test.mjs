@@ -21,9 +21,9 @@ test("slow store requests have bounded timeouts and do not submit orders offline
 });
 
 test("service worker caches the district list and installs shell assets independently", () => {
-  assert.match(worker, /lamsa-shell-v18/);
+  assert.match(worker, /lamsa-shell-v19/);
   assert.match(worker, /"\/data\/districts\.json"/);
-  assert.match(worker, /Promise\.allSettled\(APP_SHELL\.map\(path => cache\.add\(path\)\)\)/);
+  assert.match(worker, /Promise\.allSettled\(APP_SHELL\.map\(path => cache.add\(path\)\)\)/);
   assert.match(worker, /caches\.match\(cacheKey\)\) \|\| caches\.match\("\/offline\.html"\)/);
 });
 
